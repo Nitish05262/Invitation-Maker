@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Invitation maker</title>
+<meta name="claude:search" content="A demo invitation card maker for wedding, birthday, anniversary, office party and office meeting. Pick a theme, type the details and watch a decorated, card update live, then download it free.">
+<link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Mukta:wght@400;600&display=swap" rel="stylesheet" crossorigin="anonymous">
+<style>
+:root{--bg:#eef3f1;--ink:#17302b;--field:#fff;--line:#9db5ae;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#10201d;--ink:#e6f0ed;--field:#1a2e2a;--line:#47655e}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#10201d;--ink:#e6f0ed;--field:#1a2e2a;--line:#47655e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Mukta,sans-serif}
+main{max-width:860px;margin:auto;padding:20px;display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));align-items:start}
+h1{font:28px/1.2 "Rozha One",serif;margin:0 0 12px;grid-column:1/-1}
+label{display:block;font-weight:600;margin-bottom:10px}
+input,select,button{display:block;width:100%;font:inherit;padding:9px 11px;border:1px solid var(--line);border-radius:6px;background:var(--field);color:var(--ink)}
+button{background:var(--ink);color:var(--bg);font-weight:600;cursor:pointer}
+#card{--c:#7d1330;--t:#ffe3a3;position:relative;overflow:hidden;background:radial-gradient(circle,color-mix(in srgb,var(--t) 22%,transparent) 2px,transparent 3px) 0 0/28px 28px,var(--c);color:var(--t);text-align:center;padding:56px 28px 44px;border:3px double var(--t);outline:8px solid var(--c);border-radius:12px;margin:8px;overflow-wrap:anywhere}
+#card.wedding,#card.anniversary{border-radius:999px 999px 12px 12px}
+#card h2{font:34px/1.3 "Rozha One",serif;margin:10px 0}
+#card p{margin:8px 0}
+#hero{max-width:250px;margin:auto}
+.co{position:absolute;font-size:34px}.co:nth-of-type(1){top:10px;left:10px}.co:nth-of-type(2){top:10px;right:10px}.co:nth-of-type(3){bottom:8px;left:10px}.co:nth-of-type(4){bottom:8px;right:10px}
+.line{font-size:22px;letter-spacing:6px}
+body{background:radial-gradient(circle,#d4a0172e 3px,transparent 4px) 0 0/34px 34px,var(--bg)}
+header{grid-column:1/-1;text-align:center;background:linear-gradient(135deg,#7d1330,#2b2170);color:#fff3d0;padding:22px 14px;border-radius:18px;border-bottom:6px dotted #ffb300}
+header h1{font-size:32px;margin:6px 0}
+header p{margin:0 0 12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chips button{width:auto;border-radius:99px;background:#fff3d0;color:#4a1020;border:0}
+main>div:not(#card){background:var(--field);padding:18px;border-radius:16px;border-top:6px solid #ffb300}
+footer{text-align:center;padding:16px}
+header{background:linear-gradient(120deg,#7d1330,#2b2170,#c2185b,#7d1330);background-size:300% 100%;animation:flow 10s linear infinite}
+@keyframes flow{to{background-position:300% 0}}
+button{transition:transform .2s,box-shadow .2s}
+button:hover{transform:translateY(-3px);box-shadow:0 8px 18px #0004}
+.chips button.on{background:#ffb300;transform:scale(1.08)}
+input:focus,select:focus{outline:3px solid #ffb300}
+#card{transition:transform .2s;box-shadow:0 18px 40px #0005}
+#card.pop{animation:pop .5s}
+@keyframes pop{from{scale:.9;opacity:.4}60%{scale:1.03}}
+#hero svg{animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{translate:0 -8px}}
+.fall{position:fixed;top:-40px;pointer-events:none;font-size:24px;z-index:5;animation:fall 3s linear forwards}
+@keyframes fall{to{translate:0 110vh;rotate:360deg}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.fall{display:none}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div aria-hidden="true">🌼🍃🌼🍃🌼🍃🌼🍃🌼</div>
+<h1>Make your invitation card</h1>
+<p>Choose an occasion, add your details and see your card instantly ✨</p>
+<div class="chips" onclick="if(event.target.value){theme.value=event.target.value;theme.dispatchEvent(new Event('input'))}">
+<button value="wedding">💍 Wedding</button><button value="birthday">🎂 Birthday</button><button value="anniversary">💞 Anniversary</button><button value="party">🎊 Office party</button><button value="meeting">💼 Meeting</button>
+</div>
+</header>
+<div>
+<label>Theme<select id="theme"></select></label>
+<label><span id="l1"></span><input id="n1"></label>
+<label id="w2"><span id="l2"></span><input id="n2"></label>
+<label>Date<input id="date" type="date" value="2027-02-14"></label>
+<label>Time<input id="time" type="time" value="19:00"></label>
+<label>Venue<input id="venue" value="Royal Garden, Lucknow"></label>
+<label>Card color<select id="style"><option value="#7d1330,#ffe3a3">Maroon and gold</option><option value="#0f4c45,#f6e7b4">Peacock green</option><option value="#fde4ea,#7a1f45">Rose pink</option><option value="#2b2170,#ffd66b">Party purple</option><option value="#12355b,#e8f1ff">Office blue</option></select></label>
+<button id="dl" type="button">⬇️ Download card image</button><br>
+<p id="msg" role="status"></p>
+</div>
+<div id="card" aria-live="polite">
+<span class="co"></span><span class="co"></span><span class="co"></span><span class="co"></span>
+<div id="hero" aria-hidden="true"></div>
+<p id="intro"></p>
+<h2 id="names"></h2>
+<p class="line" id="line" aria-hidden="true"></p>
+<p id="o-date"></p>
+<p id="o-venue"></p>
+<p id="outro"></p>
+</div>
+</main>
+<footer>Made for happy moments 🎉</footer>
+<script>
+const ART={"birthday": "<rect x=\"60\" y=\"85\" width=\"120\" height=\"45\" rx=\"6\" fill=\"#f48fb1\"/><rect x=\"80\" y=\"55\" width=\"80\" height=\"32\" rx=\"6\" fill=\"#ffe0b2\"/><path d=\"M60 95q10 14 20 0t20 0 20 0 20 0 20 0 20 0V85H60Z\" fill=\"#fff\"/><rect x=\"95\" y=\"35\" width=\"6\" height=\"20\" fill=\"#4fc3f7\"/><ellipse cx=\"98\" cy=\"27\" rx=\"4\" ry=\"7\" fill=\"#ffb300\"/><rect x=\"117\" y=\"35\" width=\"6\" height=\"20\" fill=\"#4fc3f7\"/><ellipse cx=\"120\" cy=\"27\" rx=\"4\" ry=\"7\" fill=\"#ffb300\"/><rect x=\"139\" y=\"35\" width=\"6\" height=\"20\" fill=\"#4fc3f7\"/><ellipse cx=\"142\" cy=\"27\" rx=\"4\" ry=\"7\" fill=\"#ffb300\"/><path d=\"M30 62q-8 25 4 55\" fill=\"none\" stroke=\"currentColor\"/><ellipse cx=\"30\" cy=\"40\" rx=\"18\" ry=\"23\" fill=\"#ef5350\"/><path d=\"M210 57q-8 25 4 55\" fill=\"none\" stroke=\"currentColor\"/><ellipse cx=\"210\" cy=\"35\" rx=\"18\" ry=\"23\" fill=\"#66bb6a\"/>", "wedding": "<path d=\"M45 135V55Q120-25 195 55v80\" fill=\"none\" stroke=\"#ffd54f\" stroke-width=\"7\"/><circle cx=\"45\" cy=\"55\" r=\"8\" fill=\"#ff8f00\"/><circle cx=\"70\" cy=\"34\" r=\"8\" fill=\"#ff8f00\"/><circle cx=\"95\" cy=\"20\" r=\"8\" fill=\"#ff8f00\"/><circle cx=\"120\" cy=\"15\" r=\"8\" fill=\"#ff8f00\"/><circle cx=\"145\" cy=\"20\" r=\"8\" fill=\"#ff8f00\"/><circle cx=\"170\" cy=\"34\" r=\"8\" fill=\"#ff8f00\"/><circle cx=\"195\" cy=\"55\" r=\"8\" fill=\"#ff8f00\"/><g fill=\"none\" stroke=\"#ffd54f\" stroke-width=\"8\"><circle cx=\"102\" cy=\"100\" r=\"28\"/><circle cx=\"138\" cy=\"100\" r=\"28\"/></g><path d=\"M102 62l10 10-10 10-10-10Z\" fill=\"#fff\"/>", "anniversary": "<path transform=\"translate(100 82) scale(2.6)\" fill=\"#e53935\" d=\"M0 12C-30-8-14-32 0-16 14-32 30-8 0 12Z\"/><path transform=\"translate(148 100) scale(2)\" fill=\"#f06292\" d=\"M0 12C-30-8-14-32 0-16 14-32 30-8 0 12Z\"/><path transform=\"translate(48 45) scale(0.8)\" fill=\"#f06292\" d=\"M0 12C-30-8-14-32 0-16 14-32 30-8 0 12Z\"/><path transform=\"translate(196 40) scale(1)\" fill=\"#e53935\" d=\"M0 12C-30-8-14-32 0-16 14-32 30-8 0 12Z\"/>", "party": "<path d=\"M120 0v30\" stroke=\"currentColor\"/><circle cx=\"120\" cy=\"70\" r=\"40\" fill=\"#b0bec5\"/><path d=\"M80 70h80M86 50h68M86 90h68M120 30v80M100 35q-22 35 0 70M140 35q22 35 0 70\" fill=\"none\" stroke=\"#546e7a\"/><rect x=\"30\" y=\"30\" width=\"9\" height=\"9\" fill=\"#ef5350\" transform=\"rotate(25 30 30)\"/><rect x=\"55\" y=\"100\" width=\"9\" height=\"9\" fill=\"#ffca28\" transform=\"rotate(25 55 100)\"/><rect x=\"200\" y=\"45\" width=\"9\" height=\"9\" fill=\"#66bb6a\" transform=\"rotate(25 200 45)\"/><rect x=\"180\" y=\"110\" width=\"9\" height=\"9\" fill=\"#42a5f5\" transform=\"rotate(25 180 110)\"/><rect x=\"45\" y=\"65\" width=\"9\" height=\"9\" fill=\"#ab47bc\" transform=\"rotate(25 45 65)\"/><rect x=\"210\" y=\"90\" width=\"9\" height=\"9\" fill=\"#ff7043\" transform=\"rotate(25 210 90)\"/>", "meeting": "<rect x=\"65\" y=\"10\" width=\"110\" height=\"65\" rx=\"4\" fill=\"#fff\"/><path d=\"M80 62V45h16v17M110 62V35h16v27M140 62V22h16v40\" fill=\"#42a5f5\"/><circle cx=\"50\" cy=\"90\" r=\"13\" fill=\"#ffcc80\"/><path d=\"M30 125q20-40 40 0Z\" fill=\"#5c6bc0\"/><circle cx=\"120\" cy=\"90\" r=\"13\" fill=\"#ffcc80\"/><path d=\"M100 125q20-40 40 0Z\" fill=\"#5c6bc0\"/><circle cx=\"190\" cy=\"90\" r=\"13\" fill=\"#ffcc80\"/><path d=\"M170 125q20-40 40 0Z\" fill=\"#5c6bc0\"/><rect x=\"25\" y=\"115\" width=\"190\" height=\"18\" rx=\"6\" fill=\"#8d6e63\"/>"};
+const $=id=>document.getElementById(id);
+// name, emoji hero, corners, divider, color, label1, value1, label2, value2, intro, outro
+const T={
+wedding:['💍 Wedding','👰🤵','🌸🌺🌺🌸','🪔 💐 🪔',0,'Bride’s name','Priya','Groom’s name','Rahul','You are warmly invited to the wedding of','With love from both families'],
+birthday:['🎂 Birthday','🎂','🎈🎉🎁🎈','🍭 🥳 🍭',3,'Name','Aarav','Age turning','5','Come celebrate the birthday of','Cake, games and fun await'],
+anniversary:['💞 Anniversary','🥂','🌹💖💖🌹','❤️ ✨ ❤️',2,'Couple’s names','Sunita & Ramesh','Years together','25','Join us to celebrate','Your blessings mean a lot'],
+party:['🎊 Office party','🪩','🎊🎶🍕🎊','🎤 🍹 🎧',1,'Party name','New Year Bash','Company or team','Team Sunrise','You are invited to our','Music, food and good company'],
+meeting:['💼 Office meeting','📊','📌📅📝💡','☕ 💻 ☕',4,'Meeting topic','Quarterly Review','Organised by','Sales Team','Please join the meeting on','Kindly be on time']};
+for(const k in T)$('theme').add(new Option(T[k][0],k));
+function pick(){
+  const d=T[$('theme').value];
+  $('l1').textContent=d[5];$('n1').value=d[6];$('l2').textContent=d[7];$('n2').value=d[8];
+  $('style').selectedIndex=d[4];draw();
+}
+function draw(){
+  const k=$('theme').value,d=T[k],a=$('n1').value||d[5],b=$('n2').value||d[7];
+  $('card').className=k;
+  $('hero').innerHTML='<svg viewBox="0 0 240 140" width="100%">'+ART[k]+'</svg>';
+  document.querySelectorAll('.co').forEach((e,i)=>e.textContent=[...d[2]][i]);
+  $('line').textContent=d[3];$('intro').textContent=d[9];$('outro').textContent=d[10];
+  const n=$('names');n.style.whiteSpace='pre-line';
+  n.textContent=k=='wedding'?a+'\n&\n'+b:k=='birthday'?a+'\nturns '+b:k=='anniversary'?a+'\n'+b+' years together':a+'\n'+(k=='party'?'by ':'Organised by ')+b;
+  const v=$('date').value,t=$('time').value;
+  let s=v?'📅 '+new Date(v+'T00:00').toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'}):'Date to be announced';
+  if(t)s+=', '+new Date('2000-01-01T'+t).toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'});
+  $('o-date').textContent=s;
+  $('o-venue').textContent='📍 '+($('venue').value||'Venue to be announced');
+  const [c,x]=$('style').value.split(',');
+  $('card').style.setProperty('--c',c);$('card').style.setProperty('--t',x);
+}
+document.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',e.id=='theme'?pick:draw));
+pick();
+</script>
+<script>
+const FX={wedding:'🌸🌼💐',birthday:'🎈🎉🎁',anniversary:'❤️💖🌹',party:'🎊✨🎶',meeting:'📌💡📝'};
+function celebrate(){
+  const k=$('theme').value,set=Array.from(new Intl.Segmenter().segment(FX[k]),x=>x.segment);
+  document.querySelectorAll('.chips button').forEach(b=>b.classList.toggle('on',b.value===k));
+  const c=$('card');c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop');
+  for(let i=0;i<30;i++){
+    const e=document.createElement('span');e.className='fall';e.setAttribute('aria-hidden','true');
+    e.textContent=set[i%set.length];e.style.left=Math.random()*94+'vw';e.style.animationDelay=Math.random()+'s';
+    document.body.append(e);setTimeout(()=>e.remove(),4500);
+  }
+}
+$('theme').addEventListener('input',celebrate);
+const card=$('card');
+card.addEventListener('pointermove',e=>{const r=card.getBoundingClientRect();card.style.transform=`perspective(700px) rotateY(${((e.clientX-r.left)/r.width-.5)*12}deg) rotateX(${(.5-(e.clientY-r.top)/r.height)*12}deg)`});
+card.addEventListener('pointerleave',()=>card.style.transform='');
+celebrate();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js"></script>
+<script>
+$('dl').onclick=async()=>{
+  const c=$('card');$('msg').textContent='Preparing image…';
+  c.classList.remove('pop');c.style.transform='';
+  const svg=c.querySelector('#hero svg');svg.style.animation='none';
+  try{
+    await document.fonts.ready;
+    const blob=await htmlToImage.toBlob(c,{pixelRatio:3,skipFonts:!!window.claude,style:{margin:'0',transform:'none',outline:'none',boxShadow:'none'}});
+    const filename=$('theme').value+'-invitation.png';
+    const dls=window.claude?await window.claude.use('downloads'):null;
+    if(dls)await dls.save({filename,data:blob});
+    else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=filename;document.body.append(a);a.click();a.remove();}
+    $('msg').textContent='Card image is ready.';
+  }catch(e){$('msg').textContent='Image could not be made. Check your internet and try in Chrome.';}
+  svg.style.animation='';
+};
+</script>
+</body>
+</html>
